@@ -1,0 +1,7 @@
+{
+  "name": "temp-monitor",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
