@@ -6,8 +6,17 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100%;
+  min-height: 100%;
   padding: 20px;
+}
+
+.cards-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+  width: 100%;
+  max-width: 900px;
 }
 
 .card {
@@ -17,9 +26,15 @@
   box-shadow: 0 20px 40px rgba(228, 190, 158, 0.2);
   width: 100%;
   max-width: 400px;
+  flex: 1 1 300px;
   text-align: center;
   backdrop-filter: blur(10px);
   border: 1px solid #ffffff;
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
 }
 
 .header h1 {
@@ -33,25 +48,47 @@
   color: #a69085;
   margin-top: 5px;
   font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
-.temp-display {
-  margin: 50px 0;
+.display {
+  margin: 40px 0;
   position: relative;
 
   .value {
     font-size: 6rem;
     font-weight: 800;
-    color: #e67e22;
-    /* Warm orange */
-    text-shadow: 2px 4px 10px rgba(230, 126, 34, 0.2);
+    line-height: 1;
   }
 
   .unit {
     font-size: 2rem;
     vertical-align: top;
-    color: #e67e22;
+    font-weight: 600;
     opacity: 0.8;
+  }
+}
+
+/* Temperature Theme */
+.temp-card {
+  .display .value {
+    color: #e67e22;
+    text-shadow: 2px 4px 10px rgba(230, 126, 34, 0.2);
+  }
+  .display .unit {
+    color: #e67e22;
+  }
+}
+
+/* Humidity Theme */
+.hum-card {
+  .display .value {
+    color: #3498db;
+    text-shadow: 2px 4px 10px rgba(52, 152, 219, 0.2);
+  }
+  .display .unit {
+    color: #3498db;
   }
 }
 

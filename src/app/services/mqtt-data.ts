@@ -15,4 +15,10 @@ export class MqttData {
       map((message: IMqttMessage) => message.payload.toString())
     );
   }
+
+  get humidity$(): Observable<string> {
+    return this._mqttService.observe('datasensor/humidity').pipe(
+      map((message: IMqttMessage) => message.payload.toString())
+    );
+  }
 }

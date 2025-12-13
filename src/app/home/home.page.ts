@@ -10,24 +10,38 @@ import { Subscription } from 'rxjs';
 })
 export class HomePage implements OnInit, OnDestroy {
   temperature: string = '--';
-  private subscription: Subscription | undefined;
+  humidity: string = '--';
+  private tempSubscription: Subscription | undefined;
+  private humSubscription: Subscription | undefined;
 
   constructor(private mqttData: MqttData) { }
 
   ngOnInit() {
-    this.subscription = this.mqttData.temperature$.subscribe(
+    this.tempSubscription = this.mqttData.temperature$.subscribe(
       (temp) => {
         this.temperature = temp;
       },
       (error) => {
-        console.error('MQTT Error:', error);
+        console.error('MQTT Temp Error:', error);
+      }
+    );
+
+    this.humSubscription = this.mqttData.humidity$.subscribe(
+      (hum) => {
+        this.humidity = hum;
+      },
+      (error) => {
+        console.error('MQTT Hum Error:', error);
       }
     );
   }
 
   ngOnDestroy() {
-    if (this.subscription) {
-      this.subscription.unsubscribe();
+    if (this.tempSubscription) {
+      this.tempSubscription.unsubscribe();
+    }
+    if (this.humSubscription) {
+      this.humSubscription.unsubscribe();
     }
   }
 }

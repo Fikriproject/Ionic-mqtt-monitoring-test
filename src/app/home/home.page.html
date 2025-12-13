@@ -1,19 +1,40 @@
 <ion-content [fullscreen]="true" class="cozy-background">
   <div class="container">
-    <div class="card fade-in">
-      <div class="header">
-        <h1>Monitoring</h1>
-        <p>Suhu Ruangan</p>
+    <div class="cards-wrapper">
+      <!-- Temperature Card -->
+      <div class="card temp-card fade-in">
+        <div class="header">
+          <h1>Suhu</h1>
+          <p>Ruangan</p>
+        </div>
+
+        <div class="display">
+          <span class="value">{{ temperature }}</span>
+          <span class="unit">°C</span>
+        </div>
+
+        <div class="status">
+          <div class="indicator online"></div>
+          <span>Live via MQTT</span>
+        </div>
       </div>
 
-      <div class="temp-display">
-        <span class="value">{{ temperature }}</span>
-        <span class="unit">°C</span>
-      </div>
+      <!-- Humidity Card -->
+      <div class="card hum-card fade-in">
+        <div class="header">
+          <h1>Kelembaban</h1>
+          <p>Udara</p>
+        </div>
 
-      <div class="status">
-        <div class="indicator online"></div>
-        <span>Live via MQTT</span>
+        <div class="display">
+          <span class="value">{{ humidity }}</span>
+          <span class="unit">%</span>
+        </div>
+
+        <div class="status">
+          <div class="indicator online"></div>
+          <span>Live via MQTT</span>
+        </div>
       </div>
     </div>
   </div>
